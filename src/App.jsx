@@ -10,6 +10,7 @@ import Roadmap from './pages/Roadmap';
 import LessonView from './pages/LessonView';
 import Profile from './pages/Profile';
 import Bookmarks from './pages/Bookmarks';
+import Practice from './pages/Practice';
 import './App.css';
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/roadmap" element={<Roadmap />} />
                 <Route path="/bookmarks" element={<Bookmarks />} />
+                <Route path="/practice" element={<Practice />} />
                 <Route path="/learn/:sectionId/:topicId" element={<LessonView />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/about" element={<div className="placeholder-page"><h1>About Us</h1><p>Learn more about CodeFoundations</p></div>} />

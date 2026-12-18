@@ -1,0 +1,192 @@
+.practice-page {
+    padding: var(--space-xl);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.practice-eyebrow {
+    display: inline-block;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--primary-600);
+    margin-bottom: var(--space-xs);
+}
+
+.practice-header h1 {
+    font-size: var(--font-size-3xl);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-xs) 0;
+}
+
+.practice-header p {
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0;
+}
+
+.mock-quiz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    white-space: nowrap;
+}
+
+.practice-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.filter-pill {
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-color);
+    background: var(--card-bg, var(--bg-primary));
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+    border-color: var(--primary-500);
+    color: var(--text-primary);
+}
+
+.filter-pill.active {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+    color: #fff;
+}
+
+.practice-stage {
+    background: var(--card-bg, var(--bg-primary));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    box-shadow: var(--card-shadow-md);
+}
+
+.practice-stage-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+}
+
+.practice-stage-meta a {
+    color: var(--primary-600);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.practice-stage-meta a:hover {
+    text-decoration: underline;
+}
+
+.mastery-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.3rem 0.75rem;
+    background: rgba(124, 58, 237, 0.12);
+    color: var(--primary-600);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: var(--font-size-xs);
+}
+
+.practice-card {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl) var(--space-xl);
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    user-select: none;
+}
+
+.practice-card:hover {
+    border-color: var(--primary-500);
+}
+
+.practice-card.flipped {
+    border-color: var(--primary-600);
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.practice-card.mastered {
+    border-color: var(--success);
+}
+
+.practice-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--primary-600);
+    margin-bottom: var(--space-lg);
+}
+
+.practice-flip-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-tertiary);
+    letter-spacing: normal;
+    font-weight: 500;
+}
+
+.practice-card-body {
+    font-size: var(--font-size-xl);
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.practice-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.practice-empty {
+    text-align: center;
+    padding: var(--space-2xl);
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .practice-page {
+        padding: var(--space-md);
+    }
+
+    .practice-card-body {
+        font-size: var(--font-size-lg);
+    }
+}

@@ -1,46 +1,58 @@
 import { Link } from 'react-router-dom';
 import { FiArrowRight, FiCode, FiBook, FiTrendingUp, FiAward, FiUsers, FiZap } from 'react-icons/fi';
+import curriculum from '../data/curriculum';
 import './Home.css';
 
 const Home = () => {
+  const totalSections = curriculum.sections.length;
+  const totalLessons = curriculum.sections.reduce((sum, s) => sum + s.topics.length, 0);
+  const totalQuizzes = curriculum.sections.reduce(
+    (sum, s) => sum + s.topics.filter(t => t.quiz && t.quiz.length > 0).length,
+    0
+  );
+  const totalFlashcards = curriculum.sections.reduce(
+    (sum, s) => sum + s.topics.reduce((acc, t) => acc + (t.flashcards?.length || 0), 0),
+    0
+  );
+
   const features = [
     {
       icon: <FiCode />,
-      title: 'Comprehensive Curriculum',
-      description: '11 major sections covering everything from basics to advanced concepts'
+      title: 'Job-Ready Curriculum',
+      description: `${totalSections} modules covering Linux, Bash, Python OOP, pytest, GitLab CI, Docker, C++, Concurrency & Android ADB`
     },
     {
       icon: <FiBook />,
-      title: 'Structured Learning',
-      description: 'Step-by-step lessons designed for absolute beginners to advanced learners'
+      title: 'Active Recall Flashcards',
+      description: `${totalFlashcards}+ oral-exam and interview flashcards so you never blank out under pressure`
     },
     {
       icon: <FiTrendingUp />,
-      title: 'Progress Tracking',
-      description: 'Monitor your learning journey with detailed progress indicators'
+      title: 'Progress & Notes',
+      description: 'Track streaks, XP, section mastery, and save personal Feynman notes per lesson'
     },
     {
       icon: <FiAward />,
       title: 'Interactive Quizzes',
-      description: 'Test your knowledge with quizzes after each topic'
+      description: 'Test your understanding with instant explanations and mock interview drills'
     },
     {
       icon: <FiUsers />,
-      title: 'Real-World Examples',
-      description: 'Learn with practical examples from actual software projects'
+      title: 'Production Examples',
+      description: 'Copy-ready Python, Bash, Dockerfile, CMake, and .gitlab-ci.yml snippets from real engineering teams'
     },
     {
       icon: <FiZap />,
-      title: 'Modern & Fast',
-      description: 'Beautiful, responsive interface with smooth performance'
+      title: 'AI-Era Discipline',
+      description: 'Learn how to pair with AI coding assistants while building rock-solid fundamentals'
     }
   ];
 
   const stats = [
-    { number: '100+', label: 'Lessons' },
-    { number: '11', label: 'Major Topics' },
-    { number: '50+', label: 'Quizzes' },
-    { number: '30+', label: 'Hours of Content' }
+    { number: `${totalLessons}+`, label: 'Deep Lessons' },
+    { number: `${totalSections}`, label: 'Skill Modules' },
+    { number: `${totalQuizzes}+`, label: 'Topic Quizzes' },
+    { number: `${totalFlashcards}+`, label: 'Recall Cards' }
   ];
 
   return (
@@ -69,8 +81,8 @@ const Home = () => {
             <Link to="/dashboard" className="btn btn-primary btn-lg">
               Start Learning <FiArrowRight />
             </Link>
-            <Link to="/roadmap" className="btn btn-secondary btn-lg">
-              View Roadmap
+            <Link to="/practice" className="btn btn-secondary btn-lg">
+              Interview Drill Arena
             </Link>
           </div>
 
@@ -118,8 +130,8 @@ const Home = () => {
             <div className="path-item">
               <div className="path-number">1</div>
               <div className="path-content">
-                <h3>Software Fundamentals</h3>
-                <p>Understand what software is and how it works</p>
+                <h3>Linux &amp; Bash</h3>
+                <p>Command line, permissions, processes, and automation scripts</p>
               </div>
             </div>
             
@@ -128,8 +140,8 @@ const Home = () => {
             <div className="path-item">
               <div className="path-number">2</div>
               <div className="path-content">
-                <h3>Programming Basics</h3>
-                <p>Learn core programming concepts and logic</p>
+                <h3>Python &amp; OOP</h3>
+                <p>Constructors, clean classes, REST APIs, and smart AI workflows</p>
               </div>
             </div>
             
@@ -138,8 +150,8 @@ const Home = () => {
             <div className="path-item">
               <div className="path-number">3</div>
               <div className="path-content">
-                <h3>Core Computer Science</h3>
-                <p>Master data structures and algorithms</p>
+                <h3>Testing, CI/CD &amp; Docker</h3>
+                <p>pytest, Git merge requests, GitLab CI pipelines, and containers</p>
               </div>
             </div>
             
@@ -148,8 +160,8 @@ const Home = () => {
             <div className="path-item">
               <div className="path-number">4</div>
               <div className="path-content">
-                <h3>Professional Skills</h3>
-                <p>Version control, testing, and best practices</p>
+                <h3>Systems &amp; Android</h3>
+                <p>C++ RAII, concurrency, RTOS/IPC, design patterns, and ADB</p>
               </div>
             </div>
           </div>

@@ -1,22 +1,82 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { FiChevronLeft, FiChevronRight, FiCheckCircle, FiBook, FiRefreshCw } from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight, FiCheckCircle, FiBook, FiRefreshCw, FiCopy, FiCheck, FiEdit3, FiClock } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { useLearning } from '../contexts/LearningContext';
 import curriculum from '../data/curriculum';
 import Quiz from '../components/learning/Quiz';
+import FlashcardsDeck from '../components/learning/FlashcardsDeck';
 import BookmarkButton from '../components/common/BookmarkButton';
 import './LessonView.css';
+
+const CodeBlockWithCopy = ({ language, code }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <div className="code-block-wrapper">
+      <div className="code-block-toolbar">
+        <span className="code-lang-tag">{language || 'text'}</span>
+        <button type="button" className="copy-code-btn" onClick={handleCopy}>
+          {copied ? <><FiCheck /> Copied</> : <><FiCopy /> Copy</>}
+        </button>
+      </div>
+      <SyntaxHighlighter
+        style={vscDarkPlus}
+        language={language || 'text'}
+        PreTag="div"
+        customStyle={{ margin: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 }}
+      >
+        {code}
+      </SyntaxHighlighter>
+    </div>
+  );
+};
+
+const LessonNotes = ({ topicId, initialNote, saveLessonNote }) => {
+  const [noteText, setNoteText] = useState(initialNote);
+  const [noteSaved, setNoteSaved] = useState(false);
+
+  const handleNoteChange = (e) => {
+    const next = e.target.value;
+    setNoteText(next);
+    saveLessonNote(topicId, next);
+    setNoteSaved(true);
+    setTimeout(() => setNoteSaved(false), 1200);
+  };
+
+  return (
+    <section className="lesson-notes-box">
+      <div className="lesson-notes-header">
+        <h3><FiEdit3 /> My Notes (Explain It in Your Own Words)</h3>
+        {noteSaved && <span className="note-saved-badge">Saved locally</span>}
+      </div>
+      <textarea
+        className="lesson-notes-textarea"
+        rows={4}
+        placeholder="Write a 2-sentence summary, tricky gotchas, or commands you want to remember for interviews..."
+        value={noteText}
+        onChange={handleNoteChange}
+      />
+    </section>
+  );
+};
 
 const LessonView = () => {
   const { sectionId, topicId } = useParams();
   const navigate = useNavigate();
-  const { completeLesson, isLessonCompleted } = useLearning();
-  const [showQuiz, setShowQuiz] = useState(false);
+  const { completeLesson, isLessonCompleted, progress, saveLessonNote } = useLearning();
+  const [quizTopicId, setQuizTopicId] = useState(null);
+  const showQuiz = quizTopicId === topicId;
 
   // Find current section and topic
   const section = curriculum.sections.find(s => s.id === sectionId);
@@ -31,7 +91,6 @@ const LessonView = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setShowQuiz(false); // Reset quiz state when topic changes
   }, [topicId]);
 
   // Lock scroll when quiz is open
@@ -62,7 +121,7 @@ const LessonView = () => {
       completeLesson(topicId, 10);
     }
     if (topic.quiz && topic.quiz.length > 0) {
-      setShowQuiz(true);
+      setQuizTopicId(topicId);
     } else if (nextTopic) {
       navigate(`/learn/${sectionId}/${nextTopic.id}`);
     } else {
@@ -76,25 +135,33 @@ const LessonView = () => {
       <div className="breadcrumb">
         <Link to="/dashboard">Dashboard</Link>
         <span>/</span>
-        <Link to="/dashboard">{section.title}</Link>
+        <Link to="/roadmap">{section.title}</Link>
         <span>/</span>
         <span>{topic.title}</span>
       </div>
 
       <div className="lesson-container">
         {/* Lesson Content */}
-        <motion.article
+        <Motion.article
           className="lesson-content"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          key={topicId} // Force re-animation on topic change
+          key={topicId}
         >
           <header className="lesson-header">
             <div className="lesson-meta">
               <span className="section-badge">
                 {section.icon} {section.title}
               </span>
+              {topic.level && (
+                <span className="level-badge">{topic.level}</span>
+              )}
+              {topic.readTime && (
+                <span className="readtime-badge">
+                  <FiClock size={12} /> {topic.readTime}
+                </span>
+              )}
               {isCompleted && (
                 <span className="completed-badge">
                   <FiCheckCircle /> Completed
@@ -112,22 +179,20 @@ const LessonView = () => {
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
-                code({ node, inline, className, children, ...props }) {
-                  const match = /language-(\w+)/.exec(className || '')
-                  return !inline && match ? (
-                    <SyntaxHighlighter
-                      style={vscDarkPlus}
-                      language={match[1]}
-                      PreTag="div"
-                      {...props}
-                    >
-                      {String(children).replace(/\n$/, '')}
-                    </SyntaxHighlighter>
+                code({ className, children, ...props }) {
+                  const match = /language-(\w+)/.exec(className || '');
+                  const codeStr = String(children).replace(/\n$/, '');
+                  const isBlock = Boolean(match || codeStr.includes('\n'));
+                  return isBlock ? (
+                    <CodeBlockWithCopy
+                      language={match ? match[1] : 'text'}
+                      code={codeStr}
+                    />
                   ) : (
-                    <code className={className} {...props}>
+                    <code className={`inline-code ${className || ''}`} {...props}>
                       {children}
                     </code>
-                  )
+                  );
                 }
               }}
             >
@@ -135,30 +200,41 @@ const LessonView = () => {
             </ReactMarkdown>
           </div>
 
-          {/* Code Examples - Kept for backward compatibility if data has separate examples array */}
+          {/* Code Examples */}
           {topic.examples && topic.examples.length > 0 && (
             <div className="examples-section">
-              <h2>Examples</h2>
+              <h2>Production Examples</h2>
               {topic.examples.map((example, index) => (
                 <div key={index} className="code-example">
                   {example.title && <h3>{example.title}</h3>}
-                  <SyntaxHighlighter
-                    style={vscDarkPlus}
-                    language={example.language || 'javascript'}
-                  >
-                    {example.code}
-                  </SyntaxHighlighter>
+                  <CodeBlockWithCopy
+                    language={example.language || 'python'}
+                    code={example.code}
+                  />
                 </div>
               ))}
             </div>
           )}
 
-          {/* Quiz Trigger Section (Moved from inline quiz) */}
+          {/* Active Recall Flashcards */}
+          {topic.flashcards && topic.flashcards.length > 0 && (
+            <FlashcardsDeck key={topicId} flashcards={topic.flashcards} topicId={topicId} />
+          )}
+
+          {/* Personal Engineering Notes (Feynman Technique) */}
+          <LessonNotes
+            key={`notes-${topicId}`}
+            topicId={topicId}
+            initialNote={progress.lessonNotes?.[topicId] || ''}
+            saveLessonNote={saveLessonNote}
+          />
+
+          {/* Quiz Trigger Section */}
           <div className="lesson-actions">
             {isCompleted ? (
               <button
                 className="btn btn-lg btn-outline-success"
-                onClick={() => setShowQuiz(true)}
+                onClick={() => setQuizTopicId(topicId)}
               >
                 {topic.quiz && topic.quiz.length > 0 ? 'Retake Quiz' : 'Review Lesson'}
                 <FiRefreshCw style={{ marginLeft: '10px' }} />
@@ -202,7 +278,7 @@ const LessonView = () => {
               </Link>
             )}
           </div>
-        </motion.article>
+        </Motion.article>
 
         {/* Sidebar - Topic List */}
         <aside className="lesson-sidebar">
@@ -231,11 +307,7 @@ const LessonView = () => {
           topicId={topicId}
           onQuizPass={() => completeLesson(topicId, 10)}
           onComplete={() => {
-            setShowQuiz(false);
-            if (!isCompleted) {
-              // If they just passed, maybe navigate?
-              // User says "when quiz is done then user can proceed"
-            }
+            setQuizTopicId(null);
           }}
         />
       )}

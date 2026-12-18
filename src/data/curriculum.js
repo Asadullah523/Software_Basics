@@ -1,5 +1,13 @@
 // Comprehensive Software Engineering Curriculum
-// Phase 1: Full content for first 3 sections, structured placeholders for remaining sections
+import { trackLinuxGitDocker } from './trackLinuxGitDocker';
+import { trackPythonTesting } from './trackPythonTesting';
+import { trackSystemsCareer } from './trackSystemsCareer';
+
+const careerTrackSections = [
+    ...trackLinuxGitDocker,
+    ...trackPythonTesting,
+    ...trackSystemsCareer,
+].sort((a, b) => (a.trackOrder ?? 99) - (b.trackOrder ?? 99));
 
 export const curriculum = {
     sections: [
@@ -648,7 +656,30 @@ Building reliable, efficient, and maintainable software products.
 ✅ Many roles require knowledge of both
           `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What is the primary focus of Software Engineering compared to Computer Science?',
+                            options: [
+                                'Writing mathematical proofs for computation',
+                                'Applying engineering principles to build reliable, maintainable software products',
+                                'Designing physical CPUs',
+                                'Memorizing hardware assembly codes'
+                            ],
+                            correct: 1,
+                            explanation: 'Computer Science leans toward theoretical foundations, while Software Engineering focuses on building, testing, and maintaining real-world systems.'
+                        },
+                        {
+                            question: 'Which topic is primarily associated with Software Engineering practice?',
+                            options: [
+                                'Turing machine decidability proofs',
+                                'Testing methodologies, CI/CD, and design patterns',
+                                'Quantum complexity classes',
+                                'Boolean algebra theorems'
+                            ],
+                            correct: 1,
+                            explanation: 'Testing, design patterns, architecture, and DevOps practices are core Software Engineering disciplines.'
+                        }
+                    ]
                 }
             ]
         },
@@ -2239,16 +2270,71 @@ Next Sprint ←─┘
                 {
                     id: 'spiral-model',
                     title: 'Spiral Model',
-                    content: 'Content for Spiral Model will be added in Phase 2...',
+                    content: `
+# Spiral Model
+
+## Risk-Driven Iterative Development
+
+The **Spiral Model** combines iterative prototyping with the systematic control of the Waterfall model—with a heavy emphasis on **risk analysis** at every cycle.
+
+## The 4 Quadrants of Each Spiral Loop
+1. **Determine Objectives:** Define requirements, constraints, and alternatives for this iteration.
+2. **Identify & Resolve Risks:** Build prototypes or run spikes to catch technical/security/performance risks *early*.
+3. **Develop & Test:** Implement and verify the iteration's deliverables.
+4. **Plan Next Iteration:** Review results with stakeholders and decide the next loop.
+
+## When Is It Used?
+- Large, high-risk, safety-critical projects (aerospace, defense, medical devices, automotive).
+- Expensive to manage for small apps, but invaluable when failure costs are huge.
+                    `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What makes the Spiral Model unique compared to simple iterative models?',
+                            options: [
+                                'It skips testing until the end',
+                                'It performs explicit risk analysis in every spiral iteration',
+                                'It forbids prototyping',
+                                'It only allows one cycle'
+                            ],
+                            correct: 1,
+                            explanation: 'Each loop of the Spiral Model explicitly evaluates and mitigates project/technical risks before committing to full development.'
+                        }
+                    ]
                 },
                 {
                     id: 'devops-model',
                     title: 'DevOps Model',
-                    content: 'Content for DevOps Model will be added in Phase 2...',
+                    content: `
+# DevOps Model
+
+## Bridging Development ("Dev") and Operations ("Ops")
+
+Before DevOps, developers threw code "over the wall" to an operations team who struggled to deploy it. **DevOps** unifies coding, testing, deployment, and monitoring into one automated, shared-ownership lifecycle.
+
+## The Infinite DevOps Loop
+\`Plan → Code → Build → Test (CI) → Release → Deploy (CD) → Operate → Monitor\`
+
+## Core Practices
+- **Continuous Integration (CI):** Automated linting, builds, and \`pytest\` runs on every commit.
+- **Continuous Delivery/Deployment (CD):** Automated, repeatable releases using containers (**Docker**) and pipelines (**GitLab CI**).
+- **Infrastructure as Code (IaC):** Managing servers/networks in version-controlled config files instead of manual clicking.
+- **Observability:** Logs, metrics, and alerts so teams spot regressions within seconds.
+                    `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What core organizational problem does the DevOps model solve?',
+                            options: [
+                                'Replacing Python with Assembly',
+                                'Eliminating the silo between developers writing code and operations teams deploying/running it',
+                                'Removing version control from projects',
+                                'Doing all testing manually once a year'
+                            ],
+                            correct: 1,
+                            explanation: 'DevOps unites Dev and Ops through shared ownership, CI/CD automation, containerization, and continuous monitoring.'
+                        }
+                    ]
                 }
             ]
         },
@@ -2295,7 +2381,20 @@ Data structures are specialized formats for organizing, processing, and storing 
 Choosing the right data structure affects the efficiency of your software.
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'Which data structure follows LIFO (Last In, First Out)?',
+                            options: ['Queue', 'Stack', 'Hash Map', 'Linked List'],
+                            correct: 1,
+                            explanation: 'A Stack pushes and pops from the top, so the last item pushed is the first item popped (LIFO).'
+                        },
+                        {
+                            question: 'Which data structure provides O(1) average key-value lookup?',
+                            options: ['Array search', 'Hash Map / Dictionary', 'Queue', 'Stack'],
+                            correct: 1,
+                            explanation: 'Hash maps compute a hash of the key to jump directly to the bucket in O(1) average time.'
+                        }
+                    ]
                 },
                 {
                     id: 'algorithms',
@@ -2321,7 +2420,19 @@ A set of instructions to solve a specific problem.
 We measure algorithms by how their runtime grows as input size grows.
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What precondition MUST be true before running Binary Search on a list?',
+                            options: [
+                                'The list must be empty',
+                                'The list must be sorted',
+                                'All elements must be strings',
+                                'The list length must be a prime number'
+                            ],
+                            correct: 1,
+                            explanation: 'Binary search cuts the search space in half by comparing the middle element, which only works on sorted data.'
+                        }
+                    ]
                 },
                 {
                     id: 'big-o',
@@ -2350,7 +2461,14 @@ Big-O notation describes the performance or complexity of an algorithm.
 The goal is to write code that scales well (closer to O(1) or O(log n)).
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What is the typical time complexity of two nested loops each iterating over `n` items?',
+                            options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+                            correct: 3,
+                            explanation: 'Running `n` iterations inside `n` outer iterations yields `n × n = O(n²)` operations.'
+                        }
+                    ]
                 },
                 {
                     id: 'os-basics',
@@ -2382,7 +2500,19 @@ The OS manages hardware and software resources.
 - **macOS**: Unix-based, user-friendly
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'How do threads within the same process differ from separate processes?',
+                            options: [
+                                'Threads share the same process memory space while separate processes are isolated',
+                                'Threads cannot run on Linux',
+                                'Processes cannot access files',
+                                'Threads each require their own separate OS kernel'
+                            ],
+                            correct: 0,
+                            explanation: 'Threads inside one process share heap/global memory, whereas separate processes have isolated address spaces.'
+                        }
+                    ]
                 }
             ]
         },
@@ -2430,7 +2560,14 @@ DELETE FROM users WHERE id = 1;
 \`\`\`
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'Which SQL command modifies existing rows in a table?',
+                            options: ['SELECT', 'INSERT', 'UPDATE', 'ALTER'],
+                            correct: 2,
+                            explanation: '`UPDATE table SET col = val WHERE ...` modifies existing records.'
+                        }
+                    ]
                 },
                 {
                     id: 'nosql',
@@ -2460,7 +2597,14 @@ NoSQL databases store data in formats other than tables (like documents or graph
 - **NoSQL**: Unstructured data, high scalability
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'Which NoSQL category is Redis best known for?',
+                            options: ['Relational tables', 'In-memory Key-Value store for caching', 'Graph traversal', 'Columnar data warehouse'],
+                            correct: 1,
+                            explanation: 'Redis is an ultra-fast in-memory key-value data store widely used for caching, sessions, and queues.'
+                        }
+                    ]
                 }
             ]
         },
@@ -2513,7 +2657,19 @@ git status
 - **Backup**: Keep your code safe in the cloud.
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What does `git add <file>` do?',
+                            options: [
+                                'Pushes the file to GitHub immediately',
+                                'Moves the file changes into the staging area ready for the next commit',
+                                'Deletes the file from history',
+                                'Creates a new branch'
+                            ],
+                            correct: 1,
+                            explanation: '`git add` stages snapshots of your changes in the index before `git commit` records them permanently.'
+                        }
+                    ]
                 },
                 {
                     id: 'github',
@@ -2546,7 +2702,19 @@ git checkout -b feature-login
 Propose changes to a repository. This is where code review happens.
                     `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What is the main purpose of a Pull Request / Merge Request?',
+                            options: [
+                                'To delete the main branch',
+                                'To propose branch changes for code review and CI checks before merging',
+                                'To format your hard drive',
+                                'To bypass Git completely'
+                            ],
+                            correct: 1,
+                            explanation: 'PRs/MRs trigger automated CI pipelines and peer code review before changes land in `main`.'
+                        }
+                    ]
                 }
             ]
         },
@@ -5484,7 +5652,14 @@ Tools like Cypress or Playwright literally open a browser and "click" buttons ju
 **Example:** E2E Testing is like "A Dress Rehearsal for a Play": you run through the entire story from beginning to end, with costumes and lights, to make sure everything is perfect for opening night.
 `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'In the Testing Pyramid, which type of test should make up the largest base because it is fastest and isolates bugs precisely?',
+                            options: ['Manual Exploratory Tests', 'End-to-End (E2E) Tests', 'Unit Tests', 'Production Smoke Tests'],
+                            correct: 2,
+                            explanation: 'Unit tests run in milliseconds with mocked dependencies, forming the wide base of the Testing Pyramid.'
+                        }
+                    ]
                 }
             ]
         },
@@ -5553,7 +5728,19 @@ Implementing Multi-Factor Authentication (MFA) and using secure libraries like P
 **Example:** MFA is like "A Lockbox that requires both a physical key and a fingerprint": even if someone steals your key (password), they still can't get in without your fingerprint (MFA code).
 `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What is the primary defense against SQL Injection (SQLi)?',
+                            options: [
+                                'Using longer CSS class names',
+                                'Parameterized queries (prepared statements)',
+                                'Hiding the database port from README',
+                                'Concatenating user strings with `+`'
+                            ],
+                            correct: 1,
+                            explanation: 'Parameterized queries separate SQL code from user data so input can never be interpreted as SQL commands.'
+                        }
+                    ]
                 }
             ]
         },
@@ -5607,7 +5794,7 @@ They use tools like Docker, Kubernetes, and AWS to automate the "Deployment" pro
 
 ## Interview Preparation
 
-Technical interviews typically involve **Coding Challenges** (LeetCode style) and **System Design Discussions).
+Technical interviews typically involve **Coding Challenges** (LeetCode style) and **System Design Discussions**.
 Preparing by practicing common patterns like "Two Pointers" or "BFS" is the key to proving your technical competence to hiring managers.
 
 **Example:** Interview Prep is like "Training for a Marathon": you don't just show up on race day; you have to run hundreds of miles (practice problems) over several months to be ready.
@@ -5622,10 +5809,23 @@ It ensures that your answers are structured, concise, and focused on the positiv
 **Example:** The STAR Method is like "A Legal Brief": it provides clear evidence of what happened, why you were there, what you specifically did, and what the final verdict (the result) was.
 `,
                     examples: [],
-                    quiz: []
+                    quiz: [
+                        {
+                            question: 'What does the STAR method stand for in behavioral interviews?',
+                            options: [
+                                'System, Test, API, Release',
+                                'Situation, Task, Action, Result',
+                                'Stack, Thread, Array, Recursion',
+                                'Start, Try, Assert, Repeat'
+                            ],
+                            correct: 1,
+                            explanation: 'STAR structures real-world stories clearly around Situation, Task, Action (what YOU did), and Result.'
+                        }
+                    ]
                 }
             ]
-        }
+        },
+        ...careerTrackSections
     ]
 };
 

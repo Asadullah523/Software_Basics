@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { FiSun, FiMoon, FiMenu, FiX, FiUser, FiTrendingUp, FiCode } from 'react-icons/fi';
 import { useLearning } from '../../contexts/LearningContext';
@@ -30,9 +30,10 @@ const Header = ({ onToggleSidebar }) => {
 
         {/* Desktop Navigation */}
         <nav className="header-nav desktop-nav">
-          <Link to="/" className="nav-link">Home</Link>
-          <Link to="/dashboard" className="nav-link">Dashboard</Link>
-          <Link to="/roadmap" className="nav-link">Roadmap</Link>
+          <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Home</NavLink>
+          <NavLink to="/dashboard" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Dashboard</NavLink>
+          <NavLink to="/roadmap" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Roadmap</NavLink>
+          <NavLink to="/practice" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Interview Drill</NavLink>
         </nav>
 
         {/* Right Section */}
@@ -77,6 +78,7 @@ const Header = ({ onToggleSidebar }) => {
           <Link to="/" className="nav-link" onClick={toggleMobileMenu}>Home</Link>
           <Link to="/dashboard" className="nav-link" onClick={toggleMobileMenu}>Dashboard</Link>
           <Link to="/roadmap" className="nav-link" onClick={toggleMobileMenu}>Roadmap</Link>
+          <Link to="/practice" className="nav-link" onClick={toggleMobileMenu}>Interview Drill</Link>
           <Link to="/profile" className="nav-link" onClick={toggleMobileMenu}>Profile</Link>
         </nav>
       )}

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { FiCheckCircle, FiXCircle, FiRefreshCw, FiArrowRight, FiInfo } from 'react-icons/fi';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { useLearning } from '../../contexts/LearningContext';
+import { renderInlineCode } from '../../utils/formatInlineCode';
 import './Quiz.css';
 
 const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
@@ -43,12 +44,11 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
 
   const handleNextQuestion = () => {
     if (isLastQuestion) {
-      // Quiz complete
-      const finalScore = score + (selectedAnswer === question.correct ? 1 : 0);
-      saveQuizScore(topicId, finalScore, questions.length);
+      // `score` already includes the last question from `handleSubmitAnswer`
+      saveQuizScore(topicId, score, questions.length);
 
       // Check if passed and trigger callback
-      const percentage = Math.round((finalScore / questions.length) * 100);
+      const percentage = Math.round((score / questions.length) * 100);
       if (percentage >= 70 && onQuizPass) {
         onQuizPass();
       }
@@ -82,21 +82,21 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
             </button>
             <h2>Quiz Results</h2>
           </div>
-          <motion.div
+          <Motion.div
             className="quiz-results"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
           >
             <div className={`results-card ${passed ? 'passed' : 'failed'}`}>
-              <motion.div
+              <Motion.div
                 className="results-icon"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 }}
               >
                 {passed ? <FiCheckCircle size={64} /> : <FiXCircle size={64} />}
-              </motion.div>
+              </Motion.div>
               <h2>{passed ? 'Congratulations!' : 'Keep Learning!'}</h2>
               <p className="results-message">
                 {passed
@@ -120,16 +120,15 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
                 </button>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="quiz-overlay" onClick={(e) => {
-      // Prevent closing if clicked outside? User said "when quiz is done then user can proceed"
-      // So maybe don't close on click outside, but we should have a close button just in case.
+    <div className="quiz-overlay" onClick={() => {
+      // Prevent closing on backdrop click so user completes or explicitly closes
     }}>
       <div className="quiz-container" onClick={(e) => e.stopPropagation()}>
         <div className="quiz-header">
@@ -140,7 +139,7 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
           <div className="quiz-progress">
             <span>Question {currentQuestion + 1} of {questions.length}</span>
             <div className="progress-bar">
-              <motion.div
+              <Motion.div
                 className="progress-fill"
                 initial={{ width: 0 }}
                 animate={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
@@ -151,7 +150,7 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
         </div>
 
         <AnimatePresence mode="wait">
-          <motion.div
+          <Motion.div
             key={currentQuestion}
             className="quiz-question"
             initial={{ opacity: 0 }}
@@ -159,7 +158,7 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            <h3>{question.question}</h3>
+            <h3>{renderInlineCode(question.question)}</h3>
 
             <div className="quiz-options">
               {question.options.map((option, index) => (
@@ -178,7 +177,7 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
                   disabled={showExplanation}
                 >
                   <span className="option-letter">{String.fromCharCode(65 + index)}</span>
-                  <span className="option-text">{option}</span>
+                  <span className="option-text">{renderInlineCode(option)}</span>
                   {showExplanation && index === question.correct && (
                     <FiCheckCircle className="option-icon correct-icon" />
                   )}
@@ -190,7 +189,7 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
             </div>
 
             {showExplanation && question.explanation && (
-              <motion.div
+              <Motion.div
                 className={`explanation ${selectedAnswer === question.correct ? 'correct-exp' : 'incorrect-exp'}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -199,8 +198,8 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
                 <strong>
                   {selectedAnswer === question.correct ? '✅ Correct!' : '❌ Incorrect'}
                 </strong>
-                <p>{question.explanation}</p>
-              </motion.div>
+                <p>{renderInlineCode(question.explanation)}</p>
+              </Motion.div>
             )}
 
             <div className="quiz-actions">
@@ -219,7 +218,7 @@ const Quiz = ({ questions, topicId, onComplete, onQuizPass }) => {
                 </button>
               )}
             </div>
-          </motion.div>
+          </Motion.div>
         </AnimatePresence>
       </div>
     </div>

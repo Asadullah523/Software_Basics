@@ -3,6 +3,25 @@ import curriculum from '../data/curriculum';
 
 const LearningContext = createContext();
 
+// Helper to check if two dates are the same calendar day
+const isSameDay = (date1, date2) => {
+  return date1.getFullYear() === date2.getFullYear() &&
+         date1.getMonth() === date2.getMonth() &&
+         date1.getDate() === date2.getDate();
+};
+
+// Helper to check if date1 is exactly one day after date2
+const isNextDay = (date1, date2) => {
+  const d1 = new Date(date1);
+  const d2 = new Date(date2);
+  d1.setHours(0, 0, 0, 0);
+  d2.setHours(0, 0, 0, 0);
+  const diffTime = Math.abs(d1 - d2);
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  return diffDays === 1;
+};
+
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLearning = () => {
   const context = useContext(LearningContext);
   if (!context) {
@@ -22,13 +41,23 @@ export const LearningProvider = ({ children }) => {
       longestStreak: 0,
       lastVisit: null,
       bookmarkedLessons: [],
-      sectionProgress: {}
+      sectionProgress: {},
+      lessonNotes: {},
+      masteredFlashcards: {}
     };
     
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        return { ...defaultState, ...parsed };
+        const merged = { ...defaultState, ...parsed };
+        if (merged.lastVisit) {
+          const now = new Date();
+          const lastVisit = new Date(merged.lastVisit);
+          if (!isSameDay(now, lastVisit) && !isNextDay(now, lastVisit)) {
+            merged.currentStreak = 0;
+          }
+        }
+        return merged;
       } catch (e) {
         console.error('Error parsing saved progress:', e);
         return defaultState;
@@ -53,55 +82,6 @@ export const LearningProvider = ({ children }) => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }, [theme]);
-
-  // Calculate and update streak on mount
-  useEffect(() => {
-    updateStreak();
-  }, []);
-
-  // Helper to check if two dates are the same calendar day
-  const isSameDay = (date1, date2) => {
-    return date1.getFullYear() === date2.getFullYear() &&
-           date1.getMonth() === date2.getMonth() &&
-           date1.getDate() === date2.getDate();
-  };
-
-  // Helper to check if date1 is exactly one day after date2
-  const isNextDay = (date1, date2) => {
-    const d1 = new Date(date1);
-    const d2 = new Date(date2);
-    d1.setHours(0, 0, 0, 0);
-    d2.setHours(0, 0, 0, 0);
-    const diffTime = Math.abs(d1 - d2);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
-    return diffDays === 1;
-  };
-
-  // Calculate streak based on last visit
-  const updateStreak = () => {
-    setProgress(prev => {
-      if (!prev.lastVisit) return prev;
-
-      const now = new Date();
-      const lastVisit = new Date(prev.lastVisit);
-      
-      // If same day, do nothing
-      if (isSameDay(now, lastVisit)) {
-        return prev;
-      }
-      
-      // If next day, do nothing (streak is safe, waiting for action to increment)
-      if (isNextDay(now, lastVisit)) {
-        return prev;
-      }
-      
-      // If gap is more than 1 day, reset streak
-      return {
-        ...prev,
-        currentStreak: 0
-      };
-    });
-  };
 
   // Toggle theme
   const toggleTheme = () => {
@@ -242,6 +222,38 @@ export const LearningProvider = ({ children }) => {
     return progress.bookmarkedLessons?.includes(lessonId) || false;
   };
 
+  // Save personal notes for a lesson
+  const saveLessonNote = (lessonId, noteText) => {
+    setProgress(prev => ({
+      ...prev,
+      lessonNotes: {
+        ...(prev.lessonNotes || {}),
+        [lessonId]: noteText
+      }
+    }));
+  };
+
+  // Toggle mastered state for an active-recall flashcard
+  const toggleFlashcardMastered = (lessonId, cardIndex) => {
+    setProgress(prev => {
+      const current = prev.masteredFlashcards || {};
+      const lessonCards = current[lessonId] || [];
+      const alreadyMastered = lessonCards.includes(cardIndex);
+      const updatedCards = alreadyMastered
+        ? lessonCards.filter(idx => idx !== cardIndex)
+        : [...lessonCards, cardIndex];
+
+      return {
+        ...prev,
+        masteredFlashcards: {
+          ...current,
+          [lessonId]: updatedCards
+        },
+        totalXP: alreadyMastered ? prev.totalXP : prev.totalXP + 2
+      };
+    });
+  };
+
   // Reset all progress
   const resetProgress = () => {
     setProgress({
@@ -252,7 +264,9 @@ export const LearningProvider = ({ children }) => {
       longestStreak: 0,
       lastVisit: null,
       bookmarkedLessons: [],
-      sectionProgress: {}
+      sectionProgress: {},
+      lessonNotes: {},
+      masteredFlashcards: {}
     });
   };
 
@@ -270,6 +284,8 @@ export const LearningProvider = ({ children }) => {
     getLongestStreak,
     toggleBookmark,
     isLessonBookmarked,
+    saveLessonNote,
+    toggleFlashcardMastered,
     resetProgress
   };
 

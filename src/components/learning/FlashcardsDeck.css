@@ -1,0 +1,141 @@
+.flashcards-deck {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.flashcards-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.flashcards-header h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-xs) 0;
+}
+
+.flashcard-title-icon {
+    color: var(--primary-600);
+}
+
+.flashcards-subtitle {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.flashcards-mastery-badge {
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(124, 58, 237, 0.12);
+    color: var(--primary-600);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.flashcard-card {
+    background: var(--card-bg, var(--bg-primary));
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    user-select: none;
+}
+
+.flashcard-card:hover {
+    border-color: var(--primary-500);
+    box-shadow: var(--card-shadow-md);
+}
+
+.flashcard-card.flipped {
+    border-color: var(--primary-600);
+    background: rgba(124, 58, 237, 0.04);
+}
+
+.flashcard-card.mastered {
+    border-color: var(--success);
+}
+
+.flashcard-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary-600);
+    margin-bottom: var(--space-md);
+}
+
+.flip-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.flashcard-text {
+    font-size: var(--font-size-lg);
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.flashcards-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.fc-nav-btn,
+.fc-master-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.fc-nav-btn:hover {
+    border-color: var(--primary-600);
+    color: var(--primary-600);
+}
+
+.fc-master-btn {
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.fc-master-btn:hover,
+.fc-master-btn.active {
+    background: var(--success);
+    color: #fff;
+}

@@ -37,9 +37,16 @@ const SearchBar = () => {
 
     curriculum.sections.forEach(section => {
       section.topics.forEach(topic => {
+        const flashcardText = (topic.flashcards || [])
+          .map(fc => `${fc.question} ${fc.answer}`)
+          .join(' ')
+          .toLowerCase();
+
         if (
           topic.title.toLowerCase().includes(searchTerm) ||
-          topic.content.toLowerCase().includes(searchTerm)
+          topic.content.toLowerCase().includes(searchTerm) ||
+          section.title.toLowerCase().includes(searchTerm) ||
+          flashcardText.includes(searchTerm)
         ) {
           searchResults.push({
             ...topic,
@@ -51,7 +58,7 @@ const SearchBar = () => {
       });
     });
 
-    setResults(searchResults.slice(0, 5)); // Limit to 5 results
+    setResults(searchResults.slice(0, 8)); // Limit to 8 results
     setIsOpen(true);
   };
 

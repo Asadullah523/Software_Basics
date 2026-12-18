@@ -16,6 +16,7 @@ const Roadmap = () => {
 
       <div className="roadmap-container">
         {[
+          { id: 'career-track', title: '🎯 Job-Ready Career Mastery (Recommended Order)' },
           { id: 'foundations', title: 'Foundations' },
           { id: 'core-skills', title: 'Core Skills' },
           { id: 'web-dev', title: 'Web Development' },

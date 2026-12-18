@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FiBook, FiClock, FiCheckCircle, FiTrendingUp, FiActivity, FiPlay } from 'react-icons/fi';
 import { FaLightbulb } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { useLearning } from '../contexts/LearningContext';
 import curriculum from '../data/curriculum';
 import StudyStreak from '../components/learning/StudyStreak';
@@ -66,26 +66,26 @@ const Dashboard = () => {
   }
 
   return (
-    <motion.div
+    <Motion.div
       className="dashboard"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <motion.div className="dashboard-header" variants={itemVariants}>
+      <Motion.div className="dashboard-header" variants={itemVariants}>
         <h1>Welcome Back! 👋</h1>
         <p>Your learning journey continues here. Keep up the great work!</p>
-      </motion.div>
+      </Motion.div>
 
       {/* Daily Tip & Resume Learning Grid */}
       <div className="dashboard-top-grid">
         {/* Study Streak */}
-        <motion.div className="streak-container" variants={itemVariants}>
+        <Motion.div className="streak-container" variants={itemVariants}>
           <StudyStreak />
-        </motion.div>
+        </Motion.div>
 
         {/* Daily Tip */}
-        <motion.div
+        <Motion.div
           className="daily-tip-card"
           variants={itemVariants}
         >
@@ -96,11 +96,11 @@ const Dashboard = () => {
             <h3>Daily Tip</h3>
             <p>"{randomTip}"</p>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Resume Learning */}
         {resumeLesson && (
-          <motion.div
+          <Motion.div
             className="resume-card"
             variants={itemVariants}
           >
@@ -115,13 +115,13 @@ const Dashboard = () => {
             <Link to={`/learn/${resumeSection.id}/${resumeLesson.id}`} className="resume-btn">
               <FiPlay /> Resume
             </Link>
-          </motion.div>
+          </Motion.div>
         )}
       </div>
 
       {/* Stats Cards */}
-      <motion.div className="stats-grid" variants={itemVariants}>
-        <motion.div
+      <Motion.div className="stats-grid" variants={itemVariants}>
+        <Motion.div
           className="stat-card progress-card"
           transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
@@ -131,9 +131,9 @@ const Dashboard = () => {
             strokeWidth={8}
             label="Overall"
           />
-        </motion.div>
+        </Motion.div>
 
-        <motion.div
+        <Motion.div
           className="stat-card"
           transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
@@ -144,9 +144,9 @@ const Dashboard = () => {
             <div className="stat-value">{completedTopics}/{totalTopics}</div>
             <div className="stat-label">Lessons Completed</div>
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div
+        <Motion.div
           className="stat-card"
           transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
@@ -157,9 +157,9 @@ const Dashboard = () => {
             <div className="stat-value">{progress.totalXP}</div>
             <div className="stat-label">Total XP</div>
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div
+        <Motion.div
           className="stat-card"
           transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
@@ -170,14 +170,15 @@ const Dashboard = () => {
             <div className="stat-value">{totalQuizzes}</div>
             <div className="stat-label">Quizzes Taken</div>
           </div>
-        </motion.div>
-      </motion.div>
+        </Motion.div>
+      </Motion.div>
 
       {/* Sections Progress */}
-      <motion.div className="sections-container" variants={itemVariants}>
+      <Motion.div className="sections-container" variants={itemVariants}>
         <h2>Learning Sections</h2>
 
         {[
+          { id: 'career-track', title: '🎯 Job-Ready Career Mastery (Python, Linux, CI/CD, Docker, Systems)' },
           { id: 'foundations', title: 'Foundations' },
           { id: 'core-skills', title: 'Core Skills' },
           { id: 'web-dev', title: 'Web Development' },
@@ -203,7 +204,7 @@ const Dashboard = () => {
                   ).length;
 
                   return (
-                    <motion.div
+                    <Motion.div
                       key={section.id}
                       className="section-card card-premium"
                       variants={itemVariants}
@@ -233,7 +234,7 @@ const Dashboard = () => {
                           <span className="progress-percentage">{sectionProgress}%</span>
                         </div>
                         <div className="progress-bar">
-                          <motion.div
+                          <Motion.div
                             className="progress-fill"
                             initial={{ width: 0 }}
                             animate={{ width: `${sectionProgress}%` }}
@@ -248,15 +249,15 @@ const Dashboard = () => {
                       >
                         {sectionProgress > 0 ? 'Continue Learning' : 'Start Learning'}
                       </Link>
-                    </motion.div>
+                    </Motion.div>
                   );
                 })}
               </div>
             </div>
           );
         })}
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 };
 

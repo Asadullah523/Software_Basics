@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
-import { FiHome, FiLayout, FiBook, FiCheckCircle, FiBookmark } from 'react-icons/fi';
+import { FiHome, FiLayout, FiBook, FiCheckCircle, FiBookmark, FiZap } from 'react-icons/fi';
 import { useLearning } from '../../contexts/LearningContext';
 import curriculum from '../../data/curriculum';
 import './Sidebar.css';
@@ -36,11 +36,31 @@ const Sidebar = ({ isOpen, onClose }) => {
             <Link to="/roadmap" className={`sidebar-link ${location.pathname === '/roadmap' ? 'active' : ''}`}>
               <FiBook /> Roadmap
             </Link>
+            <Link to="/practice" className={`sidebar-link ${location.pathname === '/practice' ? 'active' : ''}`}>
+              <FiZap /> Interview Drill
+            </Link>
           </div>
 
           {/* Learning Sections */}
           <div className="sidebar-section">
             <h3 className="sidebar-title">Learning Path</h3>
+
+            {/* Job-Ready Career Track Group */}
+            <div className="sidebar-group">
+              <h4 className="sidebar-category-header">Job-Ready Career Track</h4>
+              {curriculum.sections
+                .filter(s => s.category === 'career-track')
+                .map(section => (
+                  <SectionItem
+                    key={section.id}
+                    section={section}
+                    isExpanded={expandedSection === section.id}
+                    onToggle={() => toggleSection(section.id)}
+                    onClose={onClose}
+                    progress={getSectionProgress(section.id)}
+                  />
+                ))}
+            </div>
 
             {/* Core Foundations Group */}
             <div className="sidebar-group">
@@ -148,7 +168,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             <div className="sidebar-group">
               <h4 className="sidebar-category-header">Advanced Topics</h4>
               {curriculum.sections
-                .filter(s => s.category === 'advanced' || s.category === 'system-design')
+                .filter(s => s.category === 'advanced')
                 .map(section => (
                   <SectionItem
                     key={section.id}
@@ -195,11 +215,11 @@ const SectionItem = ({ section, isExpanded, onToggle, onClose, progress }) => {
         className={`section-button ${isExpanded ? 'active' : ''}`}
         onClick={onToggle}
       >
-        <div className="section-header">
+        <div className="sidebar-section-header">
           <span className="section-icon">{section.icon}</span>
           <span className="section-name">{section.title}</span>
         </div>
-        <div className="section-progress">{progress}%</div>
+        <span className="section-progress">{progress}%</span>
       </button>
 
       {isExpanded && (

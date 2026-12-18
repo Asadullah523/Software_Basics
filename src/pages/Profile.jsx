@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useLearning } from '../contexts/LearningContext';
-import curriculum from '../data/curriculum';
 import { FiUser, FiTrash2, FiAward, FiActivity } from 'react-icons/fi';
 import ResetModal from '../components/common/ResetModal';
 import './Profile.css';
